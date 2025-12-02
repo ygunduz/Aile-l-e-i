@@ -1,0 +1,5 @@
+{
+  "name": "Multi-Scale Assessment Platform",
+  "description": "A comprehensive assessment tool that administers multiple scales, calculates sub-group scores, and visualizes the results with detailed breakdowns.",
+  "requestFramePermissions": []
+}
