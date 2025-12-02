@@ -39,6 +39,14 @@ const PEDSQL_OPTIONS = [
   { label: 'Her zaman', value: 4 },
 ];
 
+const PEDSQL_OPTIONS_REVERSED = [
+  { label: 'Hiçbir zaman', value: 4 },
+  { label: 'Nadiren', value: 3 },
+  { label: 'Bazen', value: 2 },
+  { label: 'Sıklıkla', value: 1 },
+  { label: 'Her zaman', value: 0 },
+];
+
 const STRESS_SCALE_OPTIONS = [
   { label: 'Hiçbir zaman', value: 0 },
   { label: 'Nadiren', value: 1 },
@@ -53,6 +61,14 @@ const PARENT_STRESS_OPTIONS = [
   { label: 'Kısmen uygun', value: 2 },
   { label: 'Uygun', value: 3 },
   { label: 'Kesinlikle uygun', value: 4 },
+];
+
+const PARENT_STRESS_OPTIONS_REVERSED = [
+  { label: 'Hiç uygun değil', value: 4 },
+  { label: 'Uygun değil', value: 3 },
+  { label: 'Kısmen uygun', value: 2 },
+  { label: 'Uygun', value: 1 },
+  { label: 'Kesinlikle uygun', value: 0 },
 ];
 
 export const SCALES_DATA: Scale[] = [
@@ -447,7 +463,7 @@ export const SCALES_DATA: Scale[] = [
         id: 'pedsql_t4',
         text: 'Diyabet bakım planına uygun davranıyor',
         groupId: 'g_pedsql_treatment',
-        options: PEDSQL_OPTIONS
+        options: PEDSQL_OPTIONS_REVERSED
       },
       {
         id: 'pedsql_t5',
@@ -517,19 +533,19 @@ export const SCALES_DATA: Scale[] = [
         id: 'pedsql_c1',
         text: 'Doktorlara ve hemşirelere nasıl hissettiğini anlatıyor',
         groupId: 'g_pedsql_communication',
-        options: PEDSQL_OPTIONS
+        options: PEDSQL_OPTIONS_REVERSED
       },
       {
         id: 'pedsql_c2',
         text: 'Doktorlara ve hemşirelere sorular soruyor',
         groupId: 'g_pedsql_communication',
-        options: PEDSQL_OPTIONS
+        options: PEDSQL_OPTIONS_REVERSED
       },
       {
         id: 'pedsql_c3',
         text: 'Diğer insanlara hastalığını açıklıyor',
         groupId: 'g_pedsql_communication',
-        options: PEDSQL_OPTIONS
+        options: PEDSQL_OPTIONS_REVERSED
       }
     ]
   },
@@ -643,7 +659,7 @@ export const SCALES_DATA: Scale[] = [
         id: 'ps_q1',
         text: 'Bir ebeveyn olarak ebeveynlik rolünden mutluyum.',
         groupId: 'g_parent_stress_main',
-        options: PARENT_STRESS_OPTIONS
+        options: PARENT_STRESS_OPTIONS_REVERSED
       },
       {
         id: 'ps_q2',
@@ -655,25 +671,25 @@ export const SCALES_DATA: Scale[] = [
         id: 'ps_q3',
         text: 'Çocuğuma oldukça yakın hissediyorum.',
         groupId: 'g_parent_stress_main',
-        options: PARENT_STRESS_OPTIONS
+        options: PARENT_STRESS_OPTIONS_REVERSED
       },
       {
         id: 'ps_q4',
         text: 'Çocuğumla vakit geçirmekten hoşlanıyorum.',
         groupId: 'g_parent_stress_main',
-        options: PARENT_STRESS_OPTIONS
+        options: PARENT_STRESS_OPTIONS_REVERSED
       },
       {
         id: 'ps_q5',
         text: 'Çocuğum benim için önemli bir mutluluk kaynağıdır.',
         groupId: 'g_parent_stress_main',
-        options: PARENT_STRESS_OPTIONS
+        options: PARENT_STRESS_OPTIONS_REVERSED
       },
       {
         id: 'ps_q6',
         text: 'Çocuğumun olması bana gelecek hakkında daha net ve daha iyimser bir bakış açısı sağlıyor.',
         groupId: 'g_parent_stress_main',
-        options: PARENT_STRESS_OPTIONS
+        options: PARENT_STRESS_OPTIONS_REVERSED
       },
       {
         id: 'ps_q7',
@@ -727,13 +743,13 @@ export const SCALES_DATA: Scale[] = [
         id: 'ps_q15',
         text: 'Ebeveynliğimden memnunum.',
         groupId: 'g_parent_stress_main',
-        options: PARENT_STRESS_OPTIONS
+        options: PARENT_STRESS_OPTIONS_REVERSED
       },
       {
         id: 'ps_q16',
         text: 'Çocuğumu eğlenceli buluyorum.',
         groupId: 'g_parent_stress_main',
-        options: PARENT_STRESS_OPTIONS
+        options: PARENT_STRESS_OPTIONS_REVERSED
       }
     ]
   }
