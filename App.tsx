@@ -5,7 +5,7 @@ import QuestionCard from './components/QuestionCard';
 import ScaleResultView from './components/ScaleResultView';
 import FinalDashboard from './components/FinalDashboard';
 import { calculateScaleResult } from './utils/scoring';
-import { ChevronRight, ClipboardList, ArrowLeft } from 'lucide-react';
+import { ChevronRight, ClipboardList, ArrowLeft, X } from 'lucide-react';
 
 const STORAGE_KEY = 'assessment_app_state_v1';
 
@@ -74,6 +74,17 @@ const App: React.FC = () => {
     setResults([]);
   };
 
+  const handleExit = () => {
+    if (window.confirm('Testi sonlandırıp en başa dönmek istediğinize emin misiniz? Mevcut ilerlemeniz silinecektir.')) {
+      localStorage.removeItem(STORAGE_KEY);
+      setAppState('welcome');
+      setCurrentScaleIndex(0);
+      setCurrentQuestionIndex(0);
+      setAnswers({});
+      setResults([]);
+    }
+  };
+
   const handleAnswer = (value: number) => {
     // 1. Save answer
     setAnswers(prev => ({
@@ -105,49 +116,10 @@ const App: React.FC = () => {
   };
 
   const handleFinishScale = () => {
-    // Calculate results for this specific scale
-    // Note: We need to use the latest answers state, but React state updates might be pending.
-    // However, since handleAnswer updates state and triggers timeout, 'answers' should be fresh enough here 
-    // for the *current* question update? 
-    // Actually, setAnswers is async. To be safe, we recalculate using the prev answers + current update logic if needed,
-    // but since we are inside a timeout in handleAnswer, the re-render has happened.
-    // BUT handleFinishScale is called from the timeout.
-    
-    // Safety check: ensure the last answer is included if the user clicked fast
-    // In this flow, handleAnswer sets state, then waits 300ms. The re-render happens immediately.
-    // So 'answers' in this scope (closure) might be stale if we don't rely on the re-rendered component cycle.
-    // However, for simplicity in this structure: 
-    // The safest way is to calculate result based on 'answers' state which will be updated by the time this runs 
-    // IF we assume the component re-rendered. 
-    // But setTimeout closes over the scope. 
-    // To fix this potential stale state issue, we will rely on the fact that we just updated the state.
-    
-    // Better approach: We need the *latest* answers to calculate score.
-    // We can't easily get it inside the closure of setTimeout without a ref or functional update hack.
-    // So we will pass the "final answer" to this function or just trust the state update speed for now 
-    // (usually OK for 300ms delay), OR better: Calculate result in a useEffect observing indexes, 
-    // but that complicates flow.
-    
-    // Let's use a functional update on results to ensure we have access to the latest answers? No, that doesn't give us access to answers.
-    // We will assume the 300ms is enough for the state to flush. 
-    
     setAppState('scale_summary');
-    
-    // Defer calculation slightly to ensure state is readable or calculate using current answers + pending
-    // Actually, let's just use the current 'answers' state. In 99% of React 18+ cases with 300ms delay, it's fine.
-    // But to be strictly correct, we'll calculate it inside the render of 'scale_summary' or here.
-    
-    // For now, let's calculate it here.
     setResults(prevResults => {
-       // Check if we already have a result for this scale to avoid duplicates if strict mode double invokes
        const existing = prevResults.findIndex(r => r.scaleId === currentScale.id);
        if (existing !== -1) return prevResults;
-
-       // We create a temporary answers object that definitely includes the current question's answer
-       // This is tricky inside the closure. 
-       // Instead, let's just trigger the state change to 'scale_summary' and calculate the result 
-       // as a side effect or just before rendering the summary view.
-       
        return prevResults;
     });
   };
@@ -236,7 +208,7 @@ const App: React.FC = () => {
   if (appState === 'final_dashboard') {
     return (
       <div className="min-h-screen p-4 md:p-8 bg-gray-50">
-         <FinalDashboard results={results} scales={SCALES_DATA} onRestart={handleStart} />
+         <FinalDashboard results={results} scales={SCALES_DATA} onRestart={handleExit} />
       </div>
     );
   }
@@ -245,6 +217,19 @@ const App: React.FC = () => {
     <div className="min-h-screen flex flex-col items-center justify-center p-4 bg-gray-50">
       <div className="max-w-2xl w-full">
         
+        {/* Reset / Exit Button */}
+        {appState === 'testing' && (
+          <div className="flex justify-end mb-4">
+             <button 
+               onClick={handleExit}
+               className="flex items-center text-gray-400 hover:text-red-500 hover:bg-red-50 px-3 py-1.5 rounded-lg transition-colors text-sm font-medium"
+             >
+               <X size={16} className="mr-1.5" />
+               Başa Dön
+             </button>
+          </div>
+        )}
+
         {/* Header / Meta info */}
         {appState === 'testing' && (
            <div className="mb-6 flex justify-between items-end px-2">
