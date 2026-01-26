@@ -56,19 +56,19 @@ const STRESS_SCALE_OPTIONS = [
 ];
 
 const PARENT_STRESS_OPTIONS = [
-  { label: 'Hiç uygun değil', value: 0 },
-  { label: 'Uygun değil', value: 1 },
-  { label: 'Kısmen uygun', value: 2 },
-  { label: 'Uygun', value: 3 },
-  { label: 'Kesinlikle uygun', value: 4 },
+  { label: 'Hiç uygun değil', value: 1 },
+  { label: 'Uygun değil', value: 2 },
+  { label: 'Kısmen uygun', value: 3 },
+  { label: 'Uygun', value: 4 },
+  { label: 'Kesinlikle uygun', value: 5 },
 ];
 
 const PARENT_STRESS_OPTIONS_REVERSED = [
-  { label: 'Hiç uygun değil', value: 4 },
-  { label: 'Uygun değil', value: 3 },
-  { label: 'Kısmen uygun', value: 2 },
-  { label: 'Uygun', value: 1 },
-  { label: 'Kesinlikle uygun', value: 0 },
+  { label: 'Hiç uygun değil', value: 5 },
+  { label: 'Uygun değil', value: 4 },
+  { label: 'Kısmen uygun', value: 3 },
+  { label: 'Uygun', value: 2 },
+  { label: 'Kesinlikle uygun', value: 1 },
 ];
 
 export const SCALES_DATA: Scale[] = [
